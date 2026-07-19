@@ -9,11 +9,35 @@ concurrency:
   group: ftp-deploy
   cancel-in-progress: false
 
+env:
+  # FTP host: override without editing this file by defining a repository
+  # variable named FTP_SERVER (Settings -> Secrets and variables -> Actions
+  # -> Variables tab). The hosting panel / welcome email lists the exact
+  # host; the server's IP address works too.
+  # NOTE: ftp.avocatlefter.ro will NOT work while the domain is proxied
+  # through Cloudflare — Cloudflare only forwards HTTP(S), not FTP.
+  FTP_SERVER: ${{ vars.FTP_SERVER || 'ftp.movilita.ro' }}
+
 jobs:
   deploy:
     name: Build & deploy to static hosting
     runs-on: ubuntu-latest
     steps:
+      - name: Verify FTP configuration
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::FTP secrets are missing. Go to Settings -> Secrets and variables -> Actions -> New repository secret, and add FTP_USERNAME and FTP_PASSWORD. The repository is public, so credentials must never be committed to the code."
+            exit 1
+          fi
+          echo "Deploying to FTP server: $FTP_SERVER"
+          if ! getent hosts "$FTP_SERVER" > /dev/null; then
+            echo "::error::The FTP server '$FTP_SERVER' does not resolve in DNS. Check the hostname in your hosting panel, then set the FTP_SERVER repository variable (Settings -> Secrets and variables -> Actions -> Variables)."
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -29,7 +53,7 @@ jobs:
       - name: Deploy over FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ftp.print-movilita.ro
+          server: ${{ env.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
