@@ -43,6 +43,33 @@ Pentru trimitere directă fără client de e-mail, creați un formular gratuit p
 const FORM_ENDPOINT = "https://formspree.io/f/ID_UL_VOSTRU";
 ```
 
+## Deploy automat (GitHub Actions → FTP)
+
+La fiecare push pe `main`, workflow-ul `.github/workflows/deploy.yml` încarcă site-ul pe serverul de hosting prin FTP.
+
+**Configurare (o singură dată).** Repository-ul fiind public, credențialele FTP nu sunt ținute în cod — boții scanează GitHub în permanență după parole, iar acestea ar da acces de scriere la server. În schimb, workflow-ul citește două *GitHub Secrets*:
+
+1. Deschideți **Settings → Secrets and variables → Actions → New repository secret**
+2. Adăugați:
+   - `FTP_USERNAME` — utilizatorul FTP (ex: `cont_avocat_lefter@avocatlefter.ro`)
+   - `FTP_PASSWORD` — parola FTP
+
+Serverul FTP este setat la `ftp.avocatlefter.ro` în workflow — ajustați dacă hostingul folosește altă adresă. La fel `server-dir` (`./` implicit; unele hostinguri cer `./public_html/`).
+
+Workflow-ul poate fi rulat și manual din tab-ul **Actions** („Run workflow").
+
+## SEO
+
+Site-ul include:
+
+- meta tags complete (title/description optimizate, canonical, Open Graph, Twitter Card)
+- imagine de partajare `assets/og-image.png` (1200×630)
+- date structurate JSON-LD: `LegalService` (cabinet, program, arii de practică) și `FAQPage`
+- `robots.txt` + `sitemap.xml` (actualizați `lastmod` la modificări majore)
+- `.htaccess` cu redirect canonic HTTPS/non-www, compresie, cache și antete de securitate
+
+După lansare: verificați proprietatea în [Google Search Console](https://search.google.com/search-console) și trimiteți sitemap-ul. Când completați datele reale de contact, actualizați-le și în blocul JSON-LD din `index.html`.
+
 ## Găzduire
 
 Fiind complet static, site-ul poate fi găzduit oriunde: GitHub Pages, Netlify, Vercel, Cloudflare Pages sau orice hosting clasic (upload prin FTP). Nu necesită niciun pas de build.
