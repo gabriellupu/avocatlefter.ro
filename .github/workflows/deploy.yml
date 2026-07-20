@@ -10,13 +10,12 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # FTP host: override without editing this file by defining a repository
-  # variable named FTP_SERVER (Settings -> Secrets and variables -> Actions
-  # -> Variables tab). The hosting panel / welcome email lists the exact
-  # host; the server's IP address works too.
+  # FTP host (hosting server IP): override without editing this file by
+  # defining a repository variable named FTP_SERVER (Settings -> Secrets
+  # and variables -> Actions -> Variables tab).
   # NOTE: ftp.avocatlefter.ro will NOT work while the domain is proxied
   # through Cloudflare — Cloudflare only forwards HTTP(S), not FTP.
-  FTP_SERVER: ${{ vars.FTP_SERVER || 'ftp.movilita.ro' }}
+  FTP_SERVER: ${{ vars.FTP_SERVER || '37.251.154.3' }}
 
 jobs:
   deploy:
