@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Antet — Cabinet de Avocat Bianca Maria Lefter</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #ffffff; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #1c2733;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    position: relative;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 22mm 20mm 24mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- Antet (header) ---- */
+  .letterhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 6mm;
+    border-bottom: 1.5pt solid #c3a15f;
+  }
+  .brand { display: flex; align-items: center; gap: 5mm; }
+  .monogram {
+    width: 20mm; height: 20mm;
+    border: 1.2pt solid #c3a15f;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15pt; font-weight: 600; letter-spacing: 1pt;
+    color: #b1904f;
+    flex-shrink: 0;
+  }
+  .brand-text .name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17pt; font-weight: 600; color: #101d31; line-height: 1.1;
+  }
+  .brand-text .role {
+    font-size: 7.5pt; font-weight: 600; letter-spacing: 3pt;
+    text-transform: uppercase; color: #b1904f; margin-top: 1.5mm;
+  }
+  .brand-text .bar {
+    font-size: 8pt; color: #4c5a68; margin-top: 1mm;
+  }
+  .contact-block {
+    text-align: right; font-size: 8.5pt; color: #4c5a68; line-height: 1.7;
+  }
+  .contact-block strong { color: #1c2733; }
+
+  /* ---- Corp document (exemplu) ---- */
+  .body {
+    flex: 1;
+    padding-top: 12mm;
+    font-size: 11pt;
+    line-height: 1.7;
+    color: #2b3644;
+  }
+  .meta { color: #6b7784; font-size: 9.5pt; margin-bottom: 10mm; }
+  .placeholder { color: #9aa5b1; }
+  .body p { margin-bottom: 4mm; }
+
+  /* ---- Subsol (footer) ---- */
+  .footer {
+    border-top: 0.75pt solid #e4ddcf;
+    padding-top: 4mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.5pt; color: #8a94a0; letter-spacing: 0.3pt;
+  }
+  .footer .left { color: #b1904f; font-weight: 600; letter-spacing: 1.5pt; text-transform: uppercase; }
+
+  @media screen {
+    body { background: #e9e7e1; padding: 12mm 0; }
+    .page { box-shadow: 0 6px 30px rgba(0,0,0,.15); background: #fff; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ============ ANTET ============ -->
+    <header class="letterhead">
+      <div class="brand">
+        <div class="monogram">BL</div>
+        <div class="brand-text">
+          <div class="name">Bianca Maria Lefter</div>
+          <div class="role">Cabinet de Avocat</div>
+          <div class="bar">Baroul Brașov</div>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div><strong>avocatlefter.ro</strong></div>
+        <div>contact@avocatlefter.ro</div>
+        <div>+40 700 000 000</div>
+        <div>Brașov, România</div>
+      </div>
+    </header>
+
+    <!-- ============ CORP (exemplu de conținut) ============ -->
+    <main class="body">
+      <div class="meta">Brașov, [data] &nbsp;·&nbsp; Ref.: [număr dosar / referință]</div>
+
+      <p><strong>Către:</strong> <span class="placeholder">[destinatar]</span></p>
+      <p><strong>În atenția:</strong> <span class="placeholder">[persoană de contact]</span></p>
+      <br>
+      <p><strong>Subiect:</strong> <span class="placeholder">[obiectul comunicării]</span></p>
+      <br>
+      <p>Stimate domn / Stimată doamnă,</p>
+      <p class="placeholder">
+        [Corpul documentului. Acest fișier este un model de antet: înlocuiți acest paragraf cu
+        textul dumneavoastră. Antetul de sus și subsolul de jos se păstrează pe fiecare pagină
+        a corespondenței oficiale.]
+      </p>
+      <br>
+      <p>Cu deosebită considerație,</p>
+      <br><br>
+      <p><strong>Av. Bianca Maria Lefter</strong><br>
+      <span style="color:#6b7784;font-size:9.5pt;">Cabinet de Avocat &middot; Baroul Brașov</span></p>
+    </main>
+
+    <!-- ============ SUBSOL ============ -->
+    <footer class="footer">
+      <span class="left">Cabinet de Avocat Bianca Maria Lefter</span>
+      <span>Baroul Brașov &nbsp;·&nbsp; contact@avocatlefter.ro &nbsp;·&nbsp; avocatlefter.ro</span>
+    </footer>
+
+  </div>
+</body>
+</html>
