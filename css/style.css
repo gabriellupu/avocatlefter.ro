@@ -150,6 +150,17 @@ h2 {
   font-family: var(--font-body);
 }
 
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.btn-wa svg {
+  flex-shrink: 0;
+}
+
 /* ---------- Header ---------- */
 .site-header {
   position: fixed;
@@ -484,12 +495,16 @@ h2 {
   z-index: 1;
 }
 
+.portrait-frame {
+  aspect-ratio: 4 / 5;
+}
+
 .portrait-frame img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 15%;
   background: linear-gradient(155deg, var(--navy-800), var(--navy-950));
 }
 
