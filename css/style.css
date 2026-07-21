@@ -193,6 +193,16 @@ h2 {
   text-decoration: none;
 }
 
+.brand-logo {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+.footer-logo {
+  height: 46px;
+}
+
 .brand-monogram {
   display: grid;
   place-items: center;
