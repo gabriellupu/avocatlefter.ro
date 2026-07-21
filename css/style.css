@@ -1030,163 +1030,168 @@ h2 {
   }
 }
 
-/* ---------- Recenzii Google ---------- */
-.section-reviews {
-  background:
-    radial-gradient(ellipse 60% 80% at 90% 0%, rgba(195, 161, 95, 0.08), transparent 60%),
-    var(--ivory-soft);
-}
-
-.reviews-summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 2.2rem 2.4rem;
+/* ---------- Arie dedicată (feature) ---------- */
+.section-feature {
   background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: var(--shadow-soft);
-  margin-bottom: 2.4rem;
 }
 
-.reviews-summary-main {
-  display: flex;
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 4rem;
   align-items: center;
-  gap: 1.3rem;
 }
 
-.google-g {
-  width: 52px;
-  height: 52px;
+.feature-content h2 {
+  margin-bottom: 1.3rem;
+  color: var(--navy-900);
+}
+
+.feature-content > p {
+  color: var(--ink-soft);
+  margin-bottom: 1.1rem;
+  max-width: 56ch;
+}
+
+.feature-content .btn {
+  margin-top: 0.8rem;
+}
+
+.feature-list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.feature-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.3rem 1.4rem;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.feature-list li:hover {
+  transform: translateX(4px);
+  border-color: rgba(195, 161, 95, 0.5);
+  box-shadow: var(--shadow-soft);
+}
+
+.feature-list svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--gold-500);
   flex-shrink: 0;
 }
 
-.reviews-summary-label {
-  font-size: 0.9rem;
-  font-weight: 500;
+.feature-list h3 {
+  font-size: 1.2rem;
+  color: var(--navy-900);
+  margin-bottom: 0.2rem;
+}
+
+.feature-list p {
+  font-size: 0.88rem;
   color: var(--ink-soft);
 }
 
-.reviews-rating {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-block: 0.15rem;
+/* ---------- Recenzii Google ---------- */
+.section-reviews {
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 0%, rgba(195, 161, 95, 0.08), transparent 60%),
+    var(--ivory-soft);
 }
 
-.reviews-score {
+.review-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2.6rem;
+  max-width: 860px;
+  margin-inline: auto;
+  padding: 2.4rem 3rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.review-band-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.google-g {
+  width: 46px;
+  height: 46px;
+}
+
+.review-band-google {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.review-band-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 2.6rem;
+  border-inline: 1px solid var(--line);
+}
+
+.review-band-number {
   font-family: var(--font-display);
-  font-size: 2.1rem;
+  font-size: 3.2rem;
   font-weight: 700;
   line-height: 1;
   color: var(--navy-900);
 }
 
-.reviews-stars {
+.review-band-stars {
   display: inline-flex;
-  gap: 2px;
+  gap: 3px;
 }
 
-.reviews-stars svg {
-  width: 22px;
-  height: 22px;
+.review-band-stars svg {
+  width: 24px;
+  height: 24px;
   fill: #fbbc05;
 }
 
-.reviews-count {
+.review-band-count {
   font-size: 0.82rem;
   color: var(--ink-soft);
 }
 
-.reviews-summary-cta {
-  text-align: right;
-  max-width: 340px;
-}
-
-.reviews-summary-cta h2 {
-  font-size: 1.9rem;
-  color: var(--navy-900);
-  margin-bottom: 0.3rem;
-}
-
-.reviews-summary-cta p {
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-  margin-bottom: 1.1rem;
-}
-
-.reviews-track {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.4rem;
-}
-
-.review-card {
+.review-band-cta {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  padding: 1.7rem 1.6rem;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.review-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-soft);
-}
-
-.review-head {
-  display: flex;
   align-items: center;
   gap: 0.8rem;
 }
 
-.review-avatar {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--navy-700), var(--navy-900));
-  color: var(--gold-300);
-  font-family: var(--font-display);
-  font-size: 1.2rem;
+.review-band-write {
+  font-size: 0.85rem;
   font-weight: 600;
-  flex-shrink: 0;
+  color: var(--navy-700);
+  text-decoration: none;
+  text-underline-offset: 3px;
 }
 
-.review-author {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--navy-900);
-}
-
-.review-date {
-  font-size: 0.78rem;
-  color: var(--ink-soft);
-}
-
-.review-google {
-  width: 20px;
-  height: 20px;
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-.review-stars {
-  color: #fbbc05;
-  font-size: 1.05rem;
-  letter-spacing: 2px;
-}
-
-.review-text {
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-  line-height: 1.6;
+.review-band-write:hover {
+  text-decoration: underline;
 }
 
 /* ---------- Responsive ---------- */
