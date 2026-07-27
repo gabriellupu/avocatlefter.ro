@@ -29,7 +29,7 @@ Site-ul folosește date de contact substituente. Căutați și înlocuiți:
 |---|---|---|
 | Telefon | `index.html` (secțiunea Contact) | `+40 700 000 000` |
 | E-mail | `index.html`, `confidentialitate.html`, `js/main.js` | `avocatlefter@gmail.com` |
-| Adresa sediului | `index.html` (secțiunea Contact) | „București, România" |
+| Adresa sediului | `index.html` (secțiunea Contact) | „Brașov, România" |
 | Fotografie portret | `index.html` (secțiunea Despre) | placeholder cu monogramă — înlocuiți `.portrait-placeholder` cu `<img src="assets/portret.jpg" alt="Av. Bianca Maria Lefter">` |
 | Biografie | `index.html` (secțiunea Despre) | text generic — completați cu studiile și parcursul real |
 
